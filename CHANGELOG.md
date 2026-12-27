@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [3.1.3] - 2026-12-28
+### Maintenance
+- Fix: An unclosed string in a JSON binding with many escaped characters now parses much more performantly.
+
 ## [3.1.2] - 2025-02-25
 ### Maintenance
 - Fix: Multiple Self-closing hooks that directly follow each other are now correctly parsed

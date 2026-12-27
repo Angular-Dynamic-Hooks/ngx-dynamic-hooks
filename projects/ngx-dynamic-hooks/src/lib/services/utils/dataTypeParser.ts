@@ -124,11 +124,13 @@ export class DataTypeParser {
   private parseAsJSON(JSONString: string, unescapeStrings: boolean): any {
 
     // Find all single- and grave-quote-delimited strings and convert them to double quote strings
-    const singleQuoteStringRegex = /\'(\\.|[^\'])*?\'/gm;
+    // Note: Make sure backslashes can only be read by one of the or-options in the clause, not both. 
+    // Otherwise a string without a closing quote can backtrack exponentially trying to find a working combination, allowing a ReDoS attack.
+    const singleQuoteStringRegex = /\'(?:\\[\s\S]|[^\'\\])*(?:\'|\\\')/gm;
     JSONString = JSONString.replace(singleQuoteStringRegex, match => {
       return '"' + match.slice(1, -1) + '"';
     });
-    const graveQuoteStringRegex = /\`(\\.|[^\`])*?\`/gm;
+    const graveQuoteStringRegex = /\`(?:\\[\s\S]|[^\`\\])*(?:\`|\\\`)/gm;
     JSONString = JSONString.replace(graveQuoteStringRegex, match => {
       return '"' + match.slice(1, -1) + '"';
     });
